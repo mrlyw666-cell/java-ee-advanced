@@ -1,0 +1,26 @@
+spring:
+  application:
+  name: spring-log-demo
+
+logging:
+  level:
+    root: info
+
+#  com:
+#    lyw:
+#      log:
+#        controller: trace
+
+#  日志的持久化
+  file:
+    name: log/spring-log-demo.log # 路径＋文件名
+#    path: logger                   #路径
+  logback:
+    rollingpolicy:
+      max-file-size: 1KB  #设置日志文件大小, 到达多少后创建新的日志文件
+      file-name-pattern: ${LOG_FILE}.%d{yyyy-MM-dd}.%i  #日志文件名格式
+
+#   设置日志输出格式
+#  pattern:
+#    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} %c %M %L [%thread] %m%n'
+#    file: '%d{yyyy-MM-dd HH:mm:ss.SSS} %c %M %L [%thread] %m%n'
