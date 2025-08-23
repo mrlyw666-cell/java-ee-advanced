@@ -1,0 +1,71 @@
+##一层配置
+server:
+  port: 9090
+
+#多层配置
+my:
+  key: 10
+  key2: true
+
+#spring.datasource.url=jdbc:mysql://127.0.0.1:3306/testdb?characterEncoding=utf8&useSSL=false
+#spring.datasource.username=root
+#spring.datasource.password=root
+
+spring:
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/testdb?characterEncoding=utf8&useSSL=false
+    username: root
+    password: root
+
+#自定义的key
+aa.bb.cc: 123456
+#aa.bb.dd=123456 #错误
+aa:
+  bb:
+    ee: 123456
+
+#  字符串
+str:
+  value: hello world
+
+#  布尔类型
+bool:
+  value: true
+  value2: false
+
+#  整数
+int:
+  value: 123456
+
+#  浮点型
+float:
+  value: 123.456
+
+#  NULL ~代表null
+null-value:
+  value: ~
+
+#  空字符串
+#可以后面什么都不加, 但是不直观, 更多的是使用引号括起来
+empty:
+  value: ""
+  value2: ''
+  value3:
+
+#  对象
+person:
+  name: "张三"
+  age: 18
+  id: 123456
+
+#  集合
+dbtypes:
+  id: 666
+  name:
+    - mysql
+    - oracle
+    - sqlserver
+  ball:
+    k1: v1
+    k2: v2
+    k3: v3
