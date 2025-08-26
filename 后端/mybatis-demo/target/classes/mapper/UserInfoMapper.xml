@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.bit.mybatis.mapper.UserInfoMapperXML">
+    <resultMap id="BaseMap" type="com.lyw.mybatis.model.UserInfo">
+        <id property="id" column="id"></id>
+        <result property="deleteFlag" column="delete_flag"></result>
+        <result property="createTime" column="create_time"></result>
+        <result property="updateTime" column="update_time"></result>
+    </resultMap>
+
+    <sql id="sql">
+        select * from user_info
+    </sql>
+    <select id="selectAll" resultType="com.lyw.mybatis.model.UserInfo">
+        <include refid="sql"></include>
+<!--        select * from user_info-->
+<!--        select id, username,`password`, age, gender, phone,-->
+<!--        delete_flag as deleteFlag,-->
+<!--        create_time as createTime,-->
+<!--        update_time as updateTime-->
+<!--        from user_info-->
+    </select>
+    <select id="selectAll2" resultMap="BaseMap">
+        select * from user_info
+    </select>
+    <select id="selectByCondition" resultType="com.lyw.mybatis.model.UserInfo">
+        select * from user_info
+        <where>
+            <if test="phone!=null">
+                and phone = #{phone}
+            </if>
+            <if test="deleteFlag!=null">
+                and delete_flag = #{deleteFlag}
+            </if>
+        </where>
+
+
+<!--        <trim>-->
+<!--            <if test="phone!=null">-->
+<!--                and phone = #{phone}-->
+<!--            </if>-->
+<!--            <if test="deleteFlag!=null">-->
+<!--                and delete_flag = #{deleteFlag}-->
+<!--            </if>-->
+<!--        </trim>-->
+
+
+
+
+<!--        <trim prefixOverrides="and" >-->
+<!--            <if test="phone!=null">-->
+<!--                phone = #{phone}-->
+<!--            </if>-->
+<!--            <if test="deleteFlag!=null">-->
+<!--                and delete_flag = #{deleteFlag}-->
+<!--            </if>-->
+<!--        </trim>-->
+    </select>
+
+    <insert id="insertUser">
+        insert into user_info (username, `password`, age) VALUES (#{username}, #{password}, #{age})
+    </insert>
+    <insert id="insertUser2" useGeneratedKeys="true" keyProperty="id">
+        insert into user_info (username, `password`, age)
+        VALUES (#{userInfo.username}, #{userInfo.password}, #{userInfo.age})
+    </insert>
+
+    <insert id="insertUser3">
+        insert into user_info
+        <trim prefixOverrides="," suffixOverrides="," prefix="(" suffix=")">
+            <if test="username!=null">
+                username,
+            </if>
+            <if test="password!=null">
+                `password`,
+            </if>
+            <if test="age!=null">
+                age ,
+            </if>
+            <if test="gender!=null">
+                gender,
+            </if>
+            <if test="phone!=null">
+                phone
+            </if>
+        </trim>
+         VALUES
+        <trim prefixOverrides="," suffixOverrides="," prefix="(" suffix=")">
+            <if test="username!=null">
+                #{username},
+            </if>
+            <if test="password!=null">
+                #{password},
+            </if>
+            <if test="age!=null">
+                #{age},
+            </if>
+            <if test="gender!=null">
+                #{gender},
+            </if>
+            <if test="phone!=null">
+                #{phone},
+            </if>
+        </trim>
+
+    </insert>
+
+
+
+    <update id="updateUser">
+        update user_info set password = #{password}, age = #{age}
+        where id = #{id}
+    </update>
+    <update id="updateByConfition">
+        update user_info
+        <set>
+            <if test="password!=null">
+                password = #{password} ,
+            </if>
+            <if test="age!=null">
+                age = #{age},
+            </if>
+            <if test="gender!=null">
+                gender = #{gender}
+            </if>
+        </set>
+
+<!--        set-->
+<!--        <trim suffixOverrides=",">-->
+<!--            <if test="password!=null">-->
+<!--                password = #{password} ,-->
+<!--            </if>-->
+<!--            <if test="age!=null">-->
+<!--                age = #{age},-->
+<!--            </if>-->
+<!--            <if test="gender!=null">-->
+<!--                gender = #{gender}-->
+<!--            </if>-->
+<!--        </trim>-->
+        where id = #{id}
+    </update>
+
+    <delete id="deleteUser">
+        delete from user_info where id = #{id}
+    </delete>
+    <delete id="batchDelete">
+        delete FROM user_info where id in
+<!--        (23,22,21,20);-->
+        <foreach collection="ids" open="(" close=")" separator="," item="id">
+            #{id}
+        </foreach>
+
+
+
+<!--        id=1 or id=2 or id =3-->
+<!--        <foreach collection="ids" separator="or" item="id">-->
+<!--            id = #{id}-->
+<!--        </foreach>-->
+<!--        ("z1", "p1") , ("z1", "p1") ,("z1", "p1")-->
+<!--        <foreach collection="userinfos"  separator="," item="userinfo">-->
+<!--            (#{userinfo.username, #{userinfo.password})-->
+<!--        </foreach>-->
+
+    </delete>
+</mapper>

@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: mybatis-demo
+# 数据库配置
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/mybatis_test?characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: liuyvanwang
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  # 配置 mybatis xml 的文件路径，在 resources/mapper 创建所有表的 xml 文件
+  mapper-locations: classpath:mapper/**Mapper.xml
+  configuration: # 配置打印 MyBatis日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true #配置驼峰自动转换
