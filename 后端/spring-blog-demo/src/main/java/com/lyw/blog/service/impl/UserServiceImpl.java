@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
         //查询数据库
         //TODO 添加try catch
         UserInfo userInfo = userInfoMapper.selectOne(queryWrapper);
-        if (userInfo==null){
+        if (userInfo == null){
             //用户不存在
             throw new BlogException("用户不存在");
         }
